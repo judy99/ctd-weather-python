@@ -12,7 +12,9 @@ driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install())
 
 results = []
 
-cities = ["philadelphia", "miami", "san-francisco", "chicago"]
+# cities = ["philadelphia", "miami", "san-francisco", "chicago"]
+cities = ["philadelphia", "miami"]
+
 try:
     for city in cities:
         
@@ -24,30 +26,90 @@ try:
         current_city = links[3].text
 
         # find a section with nedeed data
-        climate = driver.find_element(By.ID, "climateTable")
-        climate_monthes = climate.find_elements(By.CSS_SELECTOR, "h3.mgt0")
+        # climate = driver.find_element(By.ID, "climateTable")
+        # climate_monthes = climate.find_elements(By.CSS_SELECTOR, "h3.mgt0")
+        
+        months = driver.find_elements(By.CSS_SELECTOR, "#climateTable .climate-month")
         
         # find data by each month for current city
-        for climate_month in climate_monthes:
+        for month in months:
+            title = month.find_element(By.CSS_SELECTOR, "h3").get_attribute("textContent").strip()
             # create dictionary for each city month by month
             # {City: Chicago, Month: April, Max_Temp: 123, Min_Temp: 123, ....}
             dict = {}
             dict["City"] = current_city
 
-            print(climate_month.get_attribute("textContent").strip())
-            climate_month_title = climate_month.get_attribute("textContent").strip()
+            # print(month.get_attribute("textContent").strip())
+            month_name = month.get_attribute("textContent").strip()
             
-            if "All Year" in climate_month_title:
-                month = "All Year"
+            if "All Year" in month_name:
+                continue
             else:
-                month = climate_month_title.split(" ")[0]
+                time_period = month_name.split()[0]
             
-            print(" ***** month: ", month)
-            dict["Month"] = month
-            print("dict: ", dict)
-            # TODO: get specific data
+            dict["Month"] = time_period
             
-        # results.append(dict)
+            paragraphs = month.find_elements(By.CSS_SELECTOR,".four.columns p")
+            for p in paragraphs:
+                label = p.find_element(By.TAG_NAME, "span")
+
+                label_text = label.get_attribute("textContent").strip()
+                full_text = p.get_attribute("textContent").strip()
+
+                value = full_text.replace(label_text, "").strip()
+
+                label_text = label_text.rstrip(":")
+
+                dict[label_text] = value
+            
+            print("\n\ndict ====", dict)
+            results.append(dict)
+            
+    # print("\n\n\n RESULTS:\n", results)
+    
+    df = pd.DataFrame(results)
+    # save raw data as a CSV
+    df.to_csv("row_weather_data.csv", sep=";", index=False)
+    
+    # check missing values
+    print(df.isna().sum())
+
+    # check duplicates
+    print("Duplicates:", df.duplicated().sum())
+
+    # remove duplicates if there are any
+    if df.duplicated().sum() != 0:
+        df = df.drop_duplicates().reset_index(drop=True)
+    
+    # clean the measurement columns
+    temp_columns = ["High Temp", "Low Temp", "Mean Temp", "Dew Point"]
+    for col in temp_columns:
+        df[col] = (df[col].str.replace("°F", "", regex=False).str.strip().astype(float))
+    
+    df["Humidity"] = (df["Humidity"].str.replace("%", "", regex=False).str.strip().astype(float))
+    df["Wind"] = (df["Wind"].str.replace("mph", "", regex=False).str.strip().astype(float))
+    df["Pressure"] = (df["Pressure"].str.replace('"Hg', "", regex=False).str.strip().astype(float))
+    df["Visibility"] = (df["Visibility"].str.replace("mi", "", regex=False).str.strip().astype(float))
+    df["Precipitation"] = (df["Precipitation"].str.replace('"', "", regex=False).str.strip().astype(float))
+    print("dataframe====\n", df)
+    
+    df.to_csv("cleaned_weather_data.csv", sep=";", index=False)
+    
+    # create a column with range temp
+    df["Temp Range"] = df["High Temp"] - df["Low Temp"]
+
+    # grouping
+    city_summary = df.groupby("City")[[
+        "Humidity",
+        "Precipitation",
+        "Dew Point",
+        "Wind"
+    ]].mean()
+    print("\nMean wind, humidity, dew point, precipitation by cities:\n", city_summary)
+
+    # filtering
+    warm_months = df[df["Mean Temp"] > 70]
+    print("\nWarm months:", warm_months)
             
 except Exception as e:
     print("couldn't get the web page")
