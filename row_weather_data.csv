@@ -1,0 +1,25 @@
+City;Month;High Temp;Low Temp;Mean Temp;Precipitation;Humidity;Dew Point;Wind;Pressure;Visibility
+Philadelphia;January;41 °F;27 °F;34 °F;"3.03""";63%;22 °F;16 mph;"30.10 ""Hg";9 mi
+Philadelphia;February;44 °F;28 °F;36 °F;"2.90""";60%;23 °F;17 mph;"30.09 ""Hg";9 mi
+Philadelphia;March;53 °F;35 °F;44 °F;"3.98""";58%;29 °F;17 mph;"30.08 ""Hg";9 mi
+Philadelphia;April;64 °F;45 °F;55 °F;"3.48""";57%;39 °F;17 mph;"30.00 ""Hg";9 mi
+Philadelphia;May;74 °F;55 °F;64 °F;"3.41""";62%;50 °F;14 mph;"30.01 ""Hg";9 mi
+Philadelphia;June;83 °F;65 °F;74 °F;"4.04""";64%;61 °F;14 mph;"29.97 ""Hg";9 mi
+Philadelphia;July;88 °F;70 °F;79 °F;"4.47""";64%;65 °F;13 mph;"29.97 ""Hg";9 mi
+Philadelphia;August;86 °F;69 °F;77 °F;"4.38""";66%;64 °F;12 mph;"30.01 ""Hg";9 mi
+Philadelphia;September;79 °F;62 °F;70 °F;"4.44""";67%;59 °F;13 mph;"30.06 ""Hg";9 mi
+Philadelphia;October;67 °F;50 °F;59 °F;"3.56""";67%;47 °F;14 mph;"30.08 ""Hg";9 mi
+Philadelphia;November;56 °F;39 °F;48 °F;"2.88""";64%;35 °F;15 mph;"30.13 ""Hg";9 mi
+Philadelphia;December;46 °F;32 °F;39 °F;"3.85""";65%;28 °F;15 mph;"30.12 ""Hg";9 mi
+Miami;January;77 °F;61 °F;69 °F;"1.83""";71%;59 °F;13 mph;"30.12 ""Hg";9 mi
+Miami;February;79 °F;64 °F;71 °F;"2.22""";71%;61 °F;14 mph;"30.10 ""Hg";9 mi
+Miami;March;81 °F;66 °F;74 °F;"2.37""";67%;61 °F;15 mph;"30.07 ""Hg";9 mi
+Miami;April;84 °F;70 °F;77 °F;"3.27""";66%;65 °F;16 mph;"30.03 ""Hg";10 mi
+Miami;May;87 °F;74 °F;80 °F;"6.32""";67%;68 °F;14 mph;"30.01 ""Hg";9 mi
+Miami;June;89 °F;76 °F;83 °F;"10.62""";73%;73 °F;11 mph;"30.02 ""Hg";9 mi
+Miami;July;91 °F;78 °F;84 °F;"7.41""";71%;74 °F;11 mph;"30.05 ""Hg";9 mi
+Miami;August;91 °F;78 °F;84 °F;"9.48""";73%;74 °F;11 mph;"30.01 ""Hg";9 mi
+Miami;September;89 °F;77 °F;83 °F;"10.11""";75%;74 °F;11 mph;"29.96 ""Hg";9 mi
+Miami;October;86 °F;74 °F;80 °F;"7.11""";72%;71 °F;13 mph;"29.97 ""Hg";9 mi
+Miami;November;82 °F;69 °F;75 °F;"3.69""";71%;65 °F;13 mph;"30.04 ""Hg";9 mi
+Miami;December;79 °F;65 °F;72 °F;"2.50""";72%;62 °F;13 mph;"30.09 ""Hg";9 mi

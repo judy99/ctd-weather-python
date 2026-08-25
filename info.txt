@@ -1,0 +1,11 @@
+Units
+
+High Temp: F
+Low Temp: F
+Mean Temp: F
+Precipitation: inches
+Humidity: %
+Dew Point: F
+Wind: miles per hour
+Pressure: inches of mercury (common unit for atmospheric/barometric pressure in the United States)
+Visibility: miles
